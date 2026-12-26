@@ -1,4 +1,4 @@
-// ==================== ASSETS: the North Pole. From the first scene, index.html ====================
+// ==================== ASSETS: the North Pole. From the first scene, north-pole/index.html ====================
 // NORTH_POLE.santa(T, x, y, size, facing, options): feet at x,y, facing 1 right or -1 left. {still:1} stands, otherwise they walk; arm = angle of the arm.
 // elf {coat, hat, arm, lantern, gift, bucket, beard, gown, crown, candle}   santa {sit}   mrsClaus {tray}   reindeer {fly, head 0-1, bell, red}   sleigh {full 0-1, santa}
 // team {fly, full, santa}: the sleigh with five reindeer   penguin {carry: 'scarf', 'bag' or 'sign'}   fox {sit}   snowman {built 0-1, alive 0-1}   goat {burnt}
