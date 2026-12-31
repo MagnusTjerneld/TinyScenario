@@ -47,7 +47,7 @@ Run them from the root of the repo and set `SCENE` to the scene's folder: `SCENE
 | `node tools/motion.js 60 90` | Goes through every frame and reports sudden changes and flashing |
 | `python tools/castloop.py <video> <device name>` | Plays a video on repeat on a Cast device. Needs pychromecast |
 
-Set `QUERY='&winter'` to check or draw the example in its winter version, and `POOL=2` to use less of the computer while rendering.
+Set `QUERY='&winter'` to check or draw the example in its winter version, and `POOL=1` to use less of the computer while rendering.
 
 In the browser: `?t=85` starts at a second and shows the time, `?speed=4` plays faster, `?winter` shows the example in snow. Arrow keys jump, space pauses, T shows the time, click, Enter or F is full screen.
 
