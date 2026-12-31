@@ -6,7 +6,7 @@ Animerade skärmsläckare för tv:n.
 | --- | --- | --- |
 | Nordpolen: en by strax före gryningen, med tomte, tomtemor, nissar, renar, norrsken, polarexpress och ett trettiotal slumpade händelser | `north-pole/index.html` | https://magnustjerneld.github.io/TinyScenario/north-pole/ |
 | Skidorten: ett helt dygn på 24 minuter, med liftar, slalomtävling, fackeltåg, fyrverkeri, snökanoner och pistmaskiner | `ski-resort/index.html` | https://magnustjerneld.github.io/TinyScenario/ski-resort/ |
-| Nyårsafton: en nordisk hamnstad från 23:45 till småtimmarna på 21 och en halv minut, med folkfest, nedräkning, fyrverkeri, båtar och norrsken | `new-year/index.html` | https://magnustjerneld.github.io/TinyScenario/new-year/ |
+| Nyårsafton: en nordisk hamnstad i verklig tid från 23:45 till 00:45, med folkfest, nedräkning, fyrverkeri, disco, DJ Santa, båtar och norrsken | `new-year/index.html` | https://magnustjerneld.github.io/TinyScenario/new-year/ |
 | Raceday: en racingsöndag på Rivieran på 24 minuter, från förarparad och nationalsång till lopp med regn, depåstopp och säkerhetsbil, prispall, konsert och fyrverkeri | `grand-prix/index.html` + `assets/` | https://magnustjerneld.github.io/TinyScenario/grand-prix/ |
 
 Nordpolen, Skidorten och Nyårsafton är en enda fil var. Raceday hämtar sina delar ur mappen `assets/`, som alltså måste ligga bredvid. Inget har något byggsteg, och allt går att öppna direkt från disk, utan nätverk.
@@ -47,7 +47,7 @@ Raceday kör samma lopp varje gång. `?race=42` ger ett annat lopp med en annan 
 
 ## Nyårsafton som nedräkning
 
-Scenen börjar 23:45:00 och går i verklig tid fram till tolvslaget, som kommer exakt 15:00 in. Starta den alltså 23:45:00 på nyårsafton, så stämmer klockan.
+Scenen är exakt en timme lång. Den börjar 23:45:00 och går i verklig tid hela vägen till 00:45:00. Tolvslaget kommer exakt 15:00 in. Starta den alltså 23:45:00 på nyårsafton, så stämmer klockan.
 
 ## Publicering
 
