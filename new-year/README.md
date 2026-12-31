@@ -3,6 +3,7 @@
 `index.html` is the whole scene: a film of exactly one hour on a canvas, 1920x1080 world, sharp at any size. It is the source, edit it directly.
 
 * Second 0 is 23:45:00 on New Year's Eve and the clock runs in real time through the whole film, to 00:45:00. Start it at 23:45:00 and midnight is exactly 15:00 into it.
+* The digital clock in the stage sign shows the time with seconds (`ledClock`), so the film can be lined up with a real clock. The film catches up by itself after a slow moment.
 * The film fades to black at the end (`LOOP`) and starts again at 23:45:00. The scene's own clock goes on after that (`DAY`), with New Year's Day and the next evening. They are drawn but not shown.
 
 ## The hour
