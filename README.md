@@ -21,6 +21,12 @@ En ny scen börjar med inställningarna (`LOOP`, `DAY`, `CLK`, `WINTER`, `HORIZO
 
 De tre äldre scenerna har kvar sina egna kopior och påverkas inte av ändringar i `assets/`. Raceday gör det, så titta på den igen när något där ändras.
 
+## Göra en ny scen
+
+`template/` är en liten färdig exempelscen att utgå från, och `template/README.md` förklarar hur den fungerar. `tools/` innehåller verktyg som letar fel, tar stillbilder och gör video. `new-year/README.md` beskriver vad som händer när under nyårsafton.
+
+Videor, testbilder och gamla versioner ligger i `local/`. Den mappen är inte med i git och finns bara på den egna datorn.
+
 ## Tangenter
 
 ### Nordpolen
