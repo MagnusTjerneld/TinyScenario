@@ -489,15 +489,16 @@ function tree(T){const x=655,b=768,h=285;ell(x,b,62,8,'rgba(20,24,60,.35)');rect
  const s=[];for(let i=0;i<10;i++){const a=i/10*TAU-PI/2,r=i%2?6:15;s.push(x+cos(a)*r,b-h+6+sin(a)*r)}em(()=>poly(s,'#ffe9a8'));glow(x,b-h+6,60,'255,225,140',.75*LT);glow(x,b-110,190,'255,200,120',.16*LT);pool(x,b,170,'255,195,110',.45*LT)}
 // the stage is built in the afternoon and taken down on New Year's Day
 const built=T=>T<700?cl((T+350)/98,0,1):1-cl((T-3656)/84,0,1);
-// the digital clock in the middle of the stage sign: real time with seconds. It stays on when the stage goes dark. The mirror ball comes up right behind it
+// a small digital clock at the right end of the stage roof: real time with seconds, in the colour of the bulbs on the town hall. It stays on when the stage goes dark
+const WATCH=[1056,571.4,.5];   // middle, top, size
 const SEVEN=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
-function ledClock(T,x,y){const s=T<LOOP?floor(CLK[0][1]*3600+T+1e-6):floor(hour(T)*3600+1e-6),t=[s/3600%24,s/60%60,s%60].map(v=>String(floor(v)).padStart(2,'0')),w=12.4,h=23,q=1.5,Y=y+5.6;
- rect(x-61,y,122,34.6,'#241f34');rect(x-61,y,122,1.2,'#d9b060');rect(x-61,y+33.4,122,1.2,'#d9b060');rect(x-61,y,1.2,34.6,'#d9b060');rect(x+59.8,y,1.2,34.6,'#d9b060');rect(x-63,y-3.4,126,4,SN);snowLip(x-63,x+63,y-3,.8);
- em(()=>{rect(x-58,y+3,116,28.6,'rgb(16,8,14)');
+function ledClock(T,X0,Y0,k){const x=0,y=0,s=T<LOOP?floor(CLK[0][1]*3600+T+1e-6):floor(hour(T)*3600+1e-6),t=[s/3600%24,s/60%60,s%60].map(v=>String(floor(v)).padStart(2,'0')),w=12.4,h=23,q=1.5,Y=y+5.6;g.save();g.translate(X0,Y0);g.scale(k,k);
+ rect(x-61,y,122,34.6,'#a8863e');rect(x-59.4,y+1.6,118.8,31.4,'#3a2f4d');rect(x-63,y-3.4,126,4,SN);snowLip(x-63,x+63,y-3,.8);
+ em(()=>{rect(x-58,y+3,116,28.6,'rgb(30,20,40)');
   const bar=(a,b,c,d)=>{const n=c>a?1:0,A=[a+n*.5,b+(1-n)*.5],B=[c-n*.5,d-(1-n)*.5];return n?[A[0],b,A[0]+q,b-q,B[0]-q,b-q,B[0],b,B[0]-q,b+q,A[0]+q,b+q]:[a,A[1],a+q,A[1]+q,a+q,B[1]-q,a,B[1],a-q,B[1]-q,a-q,A[1]+q]};
-  const digit=(X,n)=>{const l=X+q,r=X+w-q,u=Y+q,m=Y+h/2,d=Y+h-q,S={a:[l,u,r,u],b:[r,u,r,m],c:[r,m,r,d],d:[l,d,r,d],e:[l,m,l,d],f:[l,u,l,m],g:[l,m,r,m]};for(const k in S)poly(bar(...S[k]),SEVEN[n].includes(k)?'rgb(255,84,62)':'rgb(48,16,20)')};
-  t.forEach((v,i)=>{const X=x-52.4+i*37.8;digit(X,+v[0]);digit(X+w+4.4,+v[1]);if(i<2)for(const k of[.32,.68])rect(X+w*2+8.5-1.7,Y+h*k-1.7,3.4,3.4,'rgb(255,84,62)')})});
- for(let i=-1;i<2;i++)glow(x+i*37.8,y+17,34,'255,70,50',.2*LT)}
+  const digit=(X,n)=>{const l=X+q,r=X+w-q,u=Y+q,m=Y+h/2,d=Y+h-q,S={a:[l,u,r,u],b:[r,u,r,m],c:[r,m,r,d],d:[l,d,r,d],e:[l,m,l,d],f:[l,u,l,m],g:[l,m,r,m]};for(const k in S)poly(bar(...S[k]),SEVEN[n].includes(k)?'rgb(255,206,116)':'rgb(46,33,50)')};
+  t.forEach((v,i)=>{const X=x-52.4+i*37.8;digit(X,+v[0]);digit(X+w+4.4,+v[1]);if(i<2)for(const k of[.32,.68])rect(X+w*2+8.5-1.7,Y+h*k-1.7,3.4,3.4,'rgb(255,206,116)')})});
+ for(let i=-1;i<2;i++)glow(x+i*37.8,y+17,34,'255,190,90',.16*LT);g.restore()}
 function stage(T){const B=built(T);if(B<=0)return;const x=960,b=690,w=104,fl=b-15,top=b-85,on=ss(-250,-244,T)*(1-ss(3306,3314,T)),q0=k=>cl(B*5-k,0,1),M=MUSIC(T),band=max(env(T,-240,310,1.5),env(T,328,604,1.5),env(T,622,788,1.5),env(T,922,2008,1.5),env(T,2388,3302,1.5)),L=(a,c)=>day2lamp(a,c,on);
  const clip=f=>{g.save();g.beginPath();g.rect(x-w+6,top,w*2-12,70);g.clip();f();g.restore()};
  // the deck: planks in front, a fir garland with lamps, steps at the side
@@ -547,7 +548,7 @@ function stage(T){const B=built(T);if(B<=0)return;const x=960,b=690,w=104,fl=b-1
  // towers, hanging loudspeakers, roof
  fade(q0(1),()=>{for(const s of[-1,1]){const X=x+s*(w+1);for(const q of[-4,4])rect(X+q-.8,top-4,1.6,72,'#8a86a4');for(let i=0;i<9;i++)line([X-4,top-2+i*7.7,X+4,top+5.7+i*7.7],'#6a6688',.9),line([X+4,top-2+i*7.7,X-4,top+5.7+i*7.7],'#6a6688',.9);rect(X-6.4,fl-3,12.8,3,'#5a5676')}});
  if(gear>0)fade(gear,()=>{for(const s of[-1,1]){line([x+s*(w+15),top-6,x+s*(w+15),top+4],'#3a3450',1);for(let i=0;i<5;i++){g.save();g.translate(x+s*(w+15)-s*i*i*.28,top+3+i*7.4);g.rotate(s*i*.07);rect(-7,0,14,7,'#241f34');rect(-5.8,1.2,11.6,4.6,L('#3f3a56','#5a4c68'));g.restore()}}});
- fade(q0(2),()=>{rect(x-w-24,b-99,w*2+48,13.6,L('#3a2f4d','#4a3560'));rect(x-w-24,b-86.4,w*2+48,1.2,L('#a8863e','#ffd060'));rect(x-w-24,b-98,w*2+48,1,L('#a8863e','#ffd060'));rect(x-w-26,b-102,w*2+52,4,SN);snowLip(x-w-26,x+w+26,b-101.6,.9);icicles(x-w-24,b-85.6,x-w-5,b-85.6);icicles(x+w+5,b-85.6,x+w+24,b-85.6);em(()=>{const c=on>.05?mix('#6a6480','#ffe39a',on):'rgb(130,124,150)';softText("NEW YEAR'S",x-94.5,b-89.7,8.6,c);softText('CONCERT',x+94.5,b-89.7,8.6,c)});ledClock(T,x,b-119)});
+ fade(q0(2),()=>{rect(x-w-24,b-99,w*2+48,13.6,L('#3a2f4d','#4a3560'));rect(x-w-24,b-86.4,w*2+48,1.2,L('#a8863e','#ffd060'));rect(x-w-24,b-98,w*2+48,1,L('#a8863e','#ffd060'));rect(x-w-26,b-102,w*2+52,4,SN);snowLip(x-w-26,x+w+26,b-101.6,.9);icicles(x-w-24,b-85.6,x-w-5,b-85.6);icicles(x+w+5,b-85.6,x+w+24,b-85.6);em(()=>softText("NEW YEAR'S CONCERT",x,b-89.4,9.4,on>.05?mix('#6a6480','#ffe39a',on):'rgb(130,124,150)'));for(const s of[-1,1]){const S=[];for(let i=0;i<10;i++){const a=i*PI/5-PI/2,r=i%2?1.7:4;S.push(x+s*66+cos(a)*r,b-92.4+sin(a)*r)}poly(S,L('#a8863e','#ffd060'))}ledClock(T,...WATCH)});
  if(q0(4)>=.5)em(()=>{for(let i=0;i<21;i++){const q=x-w-20+i*(w*2+40)/20,c=DISCO[(i+floor(turns(T,1.1)*5))%5];ell(q,b-83.6,1.9,1.9,on>.5?`rgb(${hot(c,.4)})`:'rgb(120,116,140)');glow(q,b-83.6,11,c,.55*on*LT)}});
  if(SP>0)for(let i=0;i<6;i++){const X=x-70+i*28,a=Math.atan2(aim(i)-X,66);g.save();g.translate(X,top+1);rect(-1,-2,2,3,'#1c1828');g.rotate(-a);rect(-2.8,0,5.6,6,'rgb(30,26,44)');em(()=>ell(0,6,2.4,1.3,'rgb(255,250,230)'));g.restore()}
  const bm=M*LT;if(bm>0)for(let i=0;i<4;i++){const a=wob(T,.5,i*1.6)*.35+(i-1.5)*.25,c=DISCO[(i+1)%5],q=x-75+i*50;g.save();g.globalCompositeOperation='lighter';g.translate(q,b-101);g.rotate(a+PI);const G=g.createLinearGradient(0,0,0,230);G.addColorStop(0,`rgba(${c},${.2*bm})`);G.addColorStop(1,`rgba(${c},0)`);g.fillStyle=G;g.beginPath();g.moveTo(-2,0);g.lineTo(2,0);g.lineTo(24,230);g.lineTo(-24,230);g.fill();g.restore()}
@@ -832,7 +833,7 @@ function discoSpots(T){const q=BALLIGHT(T)*LT;if(q<=0)return;const rot=turns(T,3
  g.restore();g.save();g.beginPath();g.rect(0,692,1920,118);g.clip();g.globalCompositeOperation='lighter';
  for(let r=0;r<9;r++)for(let i=0;i<20;i++){const v=(r+.5)/9,u=(i/20+rot+r*.21)%1*2-1,X=960+u*lerp(480,860,v),Y=lerp(698,806,v)+sin(u*3+r)*3,c=DISCO[(i+r*2)%5],s=lerp(.75,1.5,v);fade(q*(1-ss(.75,1,abs(u)))*.5,()=>{ell(X,Y,11*s,2.7*s,`rgb(${c})`);ell(X,Y,6.5*s,1.5*s,`rgb(${hot(c,.15)})`)})}g.restore()}
 // beams through the air and coloured light on the dancers
-function discoLight(T){const q=BALLIGHT(T)*LT;if(q<=0)return;const [x,,R]=BALL,y=ballY(T);g.save();g.beginPath();g.rect(0,0,1920,1080);g.rect(899,571,122,34.6);g.clip('evenodd');g.globalCompositeOperation='lighter';
+function discoLight(T){const q=BALLIGHT(T)*LT;if(q<=0)return;const [x,,R]=BALL,y=ballY(T);g.save();g.beginPath();g.rect(0,0,1920,1080);g.rect(WATCH[0]-30.5,WATCH[1],61,17.3);g.clip('evenodd');g.globalCompositeOperation='lighter';
  for(let i=0;i<11;i++){const u=((i/11+turns(T,26))%1)*2-1,a=PI/2-u*1.3,c=DISCO[i%5],L=lerp(250,520,abs(u)),o=1-ss(.8,1,abs(u)),w=.026,G=g.createRadialGradient(x,y,R,x,y,L);G.addColorStop(0,`rgba(${hot(c,.35)},${.42*q*o})`);G.addColorStop(.45,`rgba(${c},${.2*q*o})`);G.addColorStop(1,`rgba(${c},0)`);g.fillStyle=G;g.beginPath();g.moveTo(x+cos(a)*R*.8,y+sin(a)*R*.8);g.lineTo(x+cos(a-w)*L,y+sin(a-w)*L);g.lineTo(x+cos(a+w)*L,y+sin(a+w)*L);g.fill()}
  for(let i=0;i<5;i++){const t=turns(T,13)+i*.2,X=960+sin(t*TAU+i)*330,Y=752+cos(t*TAU*1.3+i*2)*24;g.save();g.translate(X,Y);g.scale(1,.34);glow(0,0,230,DISCO[i],.5*q);g.restore()}
  for(let i=0;i<64;i++){const v=noise(i*3.7),u=((noise(i*1.9)+turns(T,24))%1+1)%1*2-1,X=960+u*lerp(400,760,v),Y=lerp(682,792,v),c=DISCO[i%5];fade(q*(1-ss(.78,1,abs(u)))*.5,()=>ell(X,Y,lerp(2.6,4.2,v),lerp(2.2,3.6,v),`rgb(${hot(c,.25)})`))}g.restore()}
